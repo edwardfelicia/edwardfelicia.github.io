@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://edwardfelicia.github.io/portfolio/sitemap.xml
