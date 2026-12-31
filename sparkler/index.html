@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#080a10"><title>Sparkler</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#080a10"><title>Sparkler</title><!-- First-person view v1.1.0 -->
 <style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080a10;color:#fff;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}body{height:100dvh}main{height:100%;position:relative;isolation:isolate}canvas{width:100%;height:100%;display:block;position:absolute;inset:0}header{position:absolute;top:calc(24px + env(safe-area-inset-top));left:24px;right:24px;pointer-events:none;text-align:center}h1{font-size:12px;font-weight:600;letter-spacing:.32em;text-transform:uppercase;margin:0;color:#b4a995}footer{position:absolute;bottom:calc(30px + env(safe-area-inset-bottom));left:0;right:0;display:flex;align-items:center;flex-direction:column;gap:11px}button{appearance:none;border:1px solid #645136;border-radius:999px;background:#211c15;color:#ffdc9c;font:600 16px system-ui;padding:16px 35px;min-width:174px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:11px;box-shadow:0 6px 30px #0008;touch-action:manipulation;-webkit-tap-highlight-color:transparent}button[aria-pressed=true]{background:#ffcf78;color:#201409;border-color:#ffcf78;box-shadow:0 0 26px #ffb64240}button:focus-visible{outline:3px solid white;outline-offset:4px}button:active{transform:scale(.98)}svg{width:18px;height:18px}#status{font-size:11px;color:#999;letter-spacing:.12em;text-transform:uppercase;margin:0;min-height:15px}noscript{position:absolute;inset:0;display:grid;place-items:center;background:#080a10;padding:25px;text-align:center}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080a10;color:#fff;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}body{height:100dvh}main{height:100%;position:relative;isolation:isolate}canvas{width:100%;height:100%;display:block;position:absolute;inset:0}header{position:absolute;top:calc(24px + env(safe-area-inset-top));left:24px;right:24px;pointer-events:none;text-align:center}h1{font-size:12px;font-weight:600;letter-spacing:.32em;text-transform:uppercase;margin:0;color:#b4a995}footer{position:absolute;bottom:calc(30px + env(safe-area-inset-bottom));left:clamp(18px,5vw,42px);right:auto;display:flex;align-items:center;flex-direction:column;gap:11px}button{appearance:none;border:1px solid #645136;border-radius:999px;background:#211c15;color:#ffdc9c;font:600 16px system-ui;padding:15px 24px;min-width:150px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:11px;box-shadow:0 6px 30px #0008;touch-action:manipulation;-webkit-tap-highlight-color:transparent}button[aria-pressed=true]{background:#ffcf78;color:#201409;border-color:#ffcf78;box-shadow:0 0 26px #ffb64240}button:focus-visible{outline:3px solid white;outline-offset:4px}button:active{transform:scale(.98)}svg{width:18px;height:18px}#status{font-size:11px;color:#999;letter-spacing:.12em;text-transform:uppercase;margin:0;min-height:15px}noscript{position:absolute;inset:0;display:grid;place-items:center;background:#080a10;padding:25px;text-align:center}
 </style>
 </head>
 <body><main><canvas id="spark" aria-hidden="true"></canvas><header><h1>Sparkler</h1></header><footer><button id="toggle" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M12 3v9M7.2 5.6a8 8 0 1 0 9.6 0"/></svg><span id="label">Light it</span></button><p id="status" aria-live="polite">Off</p></footer><noscript>Open this file in a browser with JavaScript enabled.</noscript></main>
@@ -34,7 +34,7 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const random=Math.random, range=(a,b)=>a+(b-a)*random();
 function normal(){let x,r;return()=>{let y;if(x!=null){y=x;x=null;}else{do{x=random()*2-1;y=random()*2-1;r=x*x+y*y;}while(!r||r>1);}return y*Math.sqrt(-2*Math.log(r)/r);};}
 const gaussian=normal();
-let on=false,w=0,h=0,dpr=1,s=1,ox=0,oy=0,raf=0,previous=0,carry=0,heat=0,age=0;
+let on=false,w=0,h=0,dpr=1,s=1,ox=0,oy=0,gx=0,gy=0,raf=0,previous=0,carry=0,heat=0,age=0;
 const sparks=[], colors=['255,245,209','255,223,139','255,183,75','255,148,48','255,255,240'];
 const MAX=420;
 let audio=null, soundBuffer=null, voice=null;
@@ -72,26 +72,73 @@ function stopSound(immediate=false){
  else{v.gain.gain.linearRampToValueAtTime(0,t+.05);v.source.stop(t+.06);}
  }catch(e){console.warn('Sparkler audio stop:',e);}
 }
-function resize(){const b=canvas.getBoundingClientRect();w=b.width;h=b.height;dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.max(1,Math.round(w*dpr));canvas.height=Math.max(1,Math.round(h*dpr));ctx.setTransform(dpr,0,0,dpr,0,0);s=Math.min(w/390,h/650,1.75);ox=w*.49;oy=h*.385;sparks.length=0;paint(0);}
+function pose(){
+ const motion=reduced?0:heat;
+ gx=w*.5+Math.min(w*.25,115*s)+Math.sin(age*1.43)*3*s*motion;
+ gy=h*.77+Math.cos(age*1.12)*2*s*motion;
+ ox=w*.5-35*s+(Math.sin(age*1.43)*10+Math.sin(age*.72)*4)*s*motion;
+ oy=h*.30+Math.cos(age*1.12)*7*s*motion;
+}
+function resize(){const b=canvas.getBoundingClientRect();w=b.width;h=b.height;dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.max(1,Math.round(w*dpr));canvas.height=Math.max(1,Math.round(h*dpr));ctx.setTransform(dpr,0,0,dpr,0,0);s=Math.min(w/390,h/650,1.75);pose();sparks.length=0;paint(0);}
 function particle(x,y,secondary=false,vx=0,vy=0){if(sparks.length>=MAX)return;const a=range(0,Math.PI*2),speed=secondary?range(25,105):Math.max(60,Math.min(470,225+gaussian()*105));let life=secondary?range(.12,.32):range(.25,.85);if(!secondary&&random()<.045)life=range(.85,1.2);sparks.push({x,y,vx:Math.cos(a)*speed*s+vx,vy:Math.sin(a)*speed*s+vy-20*s,life,max:life,width:range(.6,1.6)*s,color:colors[Math.floor(random()*colors.length)],secondary,fork:!secondary&&random()<.12,trail:[]});}
 function glow(x,y,r,color,alpha){if(r<=0)return;const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'rgba('+color+','+alpha+')');g.addColorStop(.22,'rgba('+color+','+(alpha*.35)+')');g.addColorStop(1,'rgba('+color+',0)');ctx.fillStyle=g;ctx.fillRect(x-r,y-r,r*2,r*2);}
+// First-person foreground: a shaded right hand, with the wire between thumb and curled fingers.
+// All shapes are in grip-local coordinates; the forearm continues past the bottom of the viewport.
+const palmPath=new Path2D('M 26 260 C 26 199 28 159 12 126 C 0 104 -17 89 -23 71 C -32 54 -33 38 -23 28 C -32 16 -26 3 -16 -1 C -23 -14 -15 -27 -3 -25 C 0 -38 15 -42 27 -30 C 42 -39 54 -27 62 -13 C 77 2 87 24 88 47 C 90 72 86 87 99 112 C 115 143 141 199 161 260 Z');
+const thumbPath=new Path2D('M 64 47 C 62 28 47 10 29 -3 C 19 -10 12 -23 1 -25 C -8 -28 -17 -22 -16 -13 C -15 -4 -4 8 6 16 C 15 26 17 39 27 48 C 39 58 54 58 64 47 Z');
+const nailPath=new Path2D('M -11 -14 C -10 -21 -4 -24 2 -21 C 9 -17 13 -10 15 -5 C 9 0 3 1 -1 -3 C -6 -7 -10 -11 -11 -14 Z');
+function skin(r,g,b,a=1){return 'rgba('+Math.round(r+heat*34)+','+Math.round(g+heat*15)+','+Math.round(b+heat*4)+','+a+')';}
+function handBack(){
+ ctx.save();ctx.translate(gx,gy);ctx.scale(s,s);
+ const base=ctx.createLinearGradient(-31,-36,106,108);
+ base.addColorStop(0,skin(119,83,66));base.addColorStop(.22,skin(98,67,53));base.addColorStop(.55,skin(63,44,37));base.addColorStop(1,skin(30,24,24));
+ ctx.fillStyle=base;ctx.fill(palmPath);
+ ctx.save();ctx.clip(palmPath);
+ const light=ctx.createRadialGradient(-17,-30,2,-17,-30,110);
+ light.addColorStop(0,skin(184,126,84,.34));light.addColorStop(.5,skin(132,85,52,.11));light.addColorStop(1,skin(100,60,40,0));
+ ctx.fillStyle=light;ctx.fillRect(-40,-50,220,320);
+ // Soft shaded folds where the fingers curl around the wire.
+ ctx.lineCap='round';ctx.lineJoin='round';
+ for(const f of [[-17,-1,-27,8,-19,22,-4,26],[-23,28,-24,39,-14,48,3,51],[-26,52,-22,64,-8,73,10,75]]){
+  ctx.beginPath();ctx.moveTo(f[0],f[1]);ctx.bezierCurveTo(...f.slice(2));
+  ctx.strokeStyle='rgba(18,12,12,.5)';ctx.lineWidth=3;ctx.stroke();
+  ctx.save();ctx.translate(0,-2.5);ctx.strokeStyle=skin(163,108,78,.24);ctx.lineWidth=1;ctx.stroke();ctx.restore();
+ }
+ const wrist=ctx.createLinearGradient(0,75,0,220);wrist.addColorStop(0,'rgba(8,9,13,0)');wrist.addColorStop(1,'rgba(8,9,13,.92)');
+ ctx.fillStyle=wrist;ctx.fillRect(-40,70,220,200);
+ ctx.restore();ctx.lineWidth=.8;ctx.strokeStyle=skin(146,104,77,.25);ctx.stroke(palmPath);ctx.restore();
+}
+function handFront(){
+ ctx.save();ctx.translate(gx,gy);ctx.scale(s,s);
+ const thumb=ctx.createLinearGradient(-20,-28,56,50);thumb.addColorStop(0,skin(145,101,79));thumb.addColorStop(.43,skin(103,69,53));thumb.addColorStop(1,skin(58,39,33));
+ ctx.fillStyle=thumb;ctx.fill(thumbPath);ctx.strokeStyle='rgba(26,16,13,.55)';ctx.lineWidth=1.2;ctx.stroke(thumbPath);
+ const nail=ctx.createLinearGradient(-10,-22,14,-3);nail.addColorStop(0,skin(177,130,112));nail.addColorStop(1,skin(105,68,59));ctx.fillStyle=nail;ctx.fill(nailPath);
+ ctx.beginPath();ctx.moveTo(19,19);ctx.quadraticCurveTo(30,12,39,20);ctx.strokeStyle=skin(32,19,17,.38);ctx.lineWidth=1.5;ctx.stroke();
+ ctx.beginPath();ctx.moveTo(22,23);ctx.quadraticCurveTo(31,17,39,23);ctx.strokeStyle=skin(164,110,80,.18);ctx.lineWidth=1;ctx.stroke();ctx.restore();
+}
 function paint(dt){
  ctx.globalCompositeOperation='source-over';ctx.fillStyle='#08090d';ctx.fillRect(0,0,w,h);
  const ambience=ctx.createRadialGradient(ox,oy,0,ox,oy,Math.max(w,h)*.72);ambience.addColorStop(0,'rgba(79,45,19,'+(.04+heat*.17)+')');ambience.addColorStop(1,'rgba(6,8,13,0)');ctx.fillStyle=ambience;ctx.fillRect(0,0,w,h);
- const ex=ox+105*s,ey=Math.min(h*.78,oy+260*s),mx=ox+33*s,my=oy+(ey-oy)*.32;
- ctx.lineCap='round';ctx.lineWidth=2.2*s;ctx.strokeStyle='#535353';ctx.beginPath();ctx.moveTo(ex,ey);ctx.lineTo(ox,oy);ctx.stroke();
- const rod=ctx.createLinearGradient(ox,oy,mx,my);rod.addColorStop(0,heat>.04?'#b65d26':'#514843');rod.addColorStop(.15,'#49403a');rod.addColorStop(1,'#252525');ctx.strokeStyle=rod;ctx.lineWidth=5.2*s;ctx.beginPath();ctx.moveTo(ox,oy);ctx.lineTo(mx,my);ctx.stroke();
- ctx.lineWidth=.65*s;ctx.strokeStyle='#91837466';ctx.beginPath();ctx.moveTo(ox-1.6*s,oy+2*s);ctx.lineTo(mx-1.6*s,my);ctx.stroke();
+ handBack();
+ // A long tapered sparkler recedes from the near hand to the burning tip.
+ const dx=gx-ox,dy=gy-oy,len=Math.hypot(dx,dy)||1,nx=-dy/len,ny=dx/len;
+ const ex=gx+dx*.06,ey=gy+dy*.06,mx=ox+dx*.34,my=oy+dy*.34;
+ const wire=ctx.createLinearGradient(ox,oy,ex,ey);wire.addColorStop(0,'#55443b');wire.addColorStop(.5,'#78716a');wire.addColorStop(1,'#99938a');
+ ctx.fillStyle=wire;ctx.beginPath();ctx.moveTo(ox+nx*.65*s,oy+ny*.65*s);ctx.lineTo(ex+nx*1.8*s,ey+ny*1.8*s);ctx.lineTo(ex-nx*1.8*s,ey-ny*1.8*s);ctx.lineTo(ox-nx*.65*s,oy-ny*.65*s);ctx.closePath();ctx.fill();
+ const rod=ctx.createLinearGradient(ox,oy,mx,my);rod.addColorStop(0,heat>.04?'#b65d26':'#655a50');rod.addColorStop(.14,'#4f443c');rod.addColorStop(1,'#292625');ctx.fillStyle=rod;ctx.beginPath();ctx.moveTo(ox+nx*1.8*s,oy+ny*1.8*s);ctx.lineTo(mx+nx*3*s,my+ny*3*s);ctx.lineTo(mx-nx*3*s,my-ny*3*s);ctx.lineTo(ox-nx*1.8*s,oy-ny*1.8*s);ctx.closePath();ctx.fill();
+ ctx.lineCap='round';ctx.lineWidth=.7*s;ctx.strokeStyle=heat>.04?'#bd8b5b88':'#91837466';ctx.beginPath();ctx.moveTo(ox+nx*1.3*s,oy+ny*1.3*s);ctx.lineTo(mx+nx*2.2*s,my+ny*2.2*s);ctx.stroke();
+ handFront();
  if(heat>.005){ctx.globalCompositeOperation='lighter';glow(ox,oy,75*s,'255,123,27',heat*.29);glow(ox,oy,28*s,'255,185,70',heat*.58);glow(ox,oy,8*s,'255,241,181',heat*.94);ctx.fillStyle='rgba(255,250,221,'+heat+')';ctx.beginPath();ctx.arc(ox,oy,2.6*s,0,Math.PI*2);ctx.fill();}
  ctx.globalCompositeOperation='lighter';
  for(const p of sparks){const f=Math.max(0,p.life/p.max),alpha=Math.min(1,f*1.5)*(.80+random()*.2);if(p.trail.length){const t=p.trail[0];const g=ctx.createLinearGradient(t[0],t[1],p.x,p.y);g.addColorStop(0,'rgba('+p.color+',0)');g.addColorStop(.65,'rgba('+p.color+','+(alpha*.27)+')');g.addColorStop(1,'rgba('+p.color+','+(alpha*.9)+')');ctx.strokeStyle=g;ctx.lineWidth=Math.max(.35,p.width*f);ctx.beginPath();ctx.moveTo(t[0],t[1]);for(let i=1;i<p.trail.length;i++)ctx.lineTo(...p.trail[i]);ctx.lineTo(p.x,p.y);ctx.stroke();}ctx.fillStyle='rgba(255,245,212,'+alpha+')';ctx.beginPath();ctx.arc(p.x,p.y,Math.max(.32,p.width*.63*Math.sqrt(f)),0,Math.PI*2);ctx.fill();}
  ctx.globalCompositeOperation='source-over';
 }
 function frame(now){raf=0;const dt=Math.min(.034,previous?(now-previous)/1000:1/60);previous=now;age+=dt;heat+=((on?(reduced?.75:.91+.09*Math.sin(age*24)):0)-heat)*Math.min(1,dt*(on?15:7));
+ pose();
  if(on){carry+=dt*(reduced?85:260)*(1+.18*Math.sin(age*11));while(carry>=1){particle(ox+range(-1,1)*s,oy+range(-1,1)*s);carry--;}}
  for(let i=sparks.length-1;i>=0;i--){const p=sparks[i];p.life-=dt;if(p.life<=0){sparks.splice(i,1);continue;}p.trail.push([p.x,p.y]);if(p.trail.length>5)p.trail.shift();p.vx*=Math.exp(-1.3*dt);p.vy=p.vy*Math.exp(-1.3*dt)+185*s*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.fork&&p.life<p.max*.55){p.fork=false;for(let j=0;j<3;j++)particle(p.x,p.y,true,p.vx*.36,p.vy*.36);}}
- paint(dt);if(on||sparks.length||heat>.008)raf=requestAnimationFrame(frame);else{heat=0;previous=0;paint(0);}}
-function setOn(value){on=value;button.setAttribute('aria-pressed',String(on));label.textContent=on?'Turn off':'Light it';status.textContent=on?'On':'Off';if(on){startSound();carry=0;heat=Math.max(.35,heat);for(let i=0;i<12;i++)particle(ox,oy);}else stopSound();if(!raf){previous=0;raf=requestAnimationFrame(frame);}}
+ paint(dt);if(on||sparks.length||heat>.008)raf=requestAnimationFrame(frame);else{heat=0;previous=0;pose();paint(0);}}
+function setOn(value){on=value;button.setAttribute('aria-pressed',String(on));label.textContent=on?'Turn off':'Light it';status.textContent=on?'On':'Off';if(on){startSound();carry=0;heat=Math.max(.35,heat);pose();for(let i=0;i<12;i++)particle(ox,oy);}else stopSound();if(!raf){previous=0;raf=requestAnimationFrame(frame);}}
 button.addEventListener('click',()=>setOn(!on));window.addEventListener('resize',resize);document.addEventListener('visibilitychange',()=>{if(document.hidden){stopSound(true);if(raf)cancelAnimationFrame(raf);raf=0;previous=0;}else{if(on)startSound();if(on||sparks.length||heat>.008){previous=0;if(!raf)raf=requestAnimationFrame(frame);}}});resize();
 })();
 </script></body></html>
