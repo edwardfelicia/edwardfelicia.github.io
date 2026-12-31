@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#08090d"><title>Sparkler</title><!-- v1.3.0 -->
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#08090d"><title>Sparkler</title><!-- v1.4.0 -->
 <style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#08090d;color:white;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}body{height:100dvh}main{height:100%;position:relative;isolation:isolate;touch-action:manipulation}canvas{display:block;position:absolute;inset:0;width:100%;height:100%}header{position:absolute;top:calc(24px + env(safe-area-inset-top));left:20px;right:20px;text-align:center;pointer-events:none;transition:opacity .45s}h1{font-size:12px;font-weight:600;letter-spacing:.32em;text-transform:uppercase;margin:0;color:#b4a995}.version{position:absolute;right:0;top:1px;font-size:9px;letter-spacing:.07em;color:#81796e}footer{position:absolute;bottom:calc(30px + env(safe-area-inset-bottom));right:clamp(12px,4vw,34px);display:flex;align-items:center;flex-direction:column;gap:9px;transition:opacity .45s}button{appearance:none;border:1px solid #645136;border-radius:999px;background:#211c15;color:#ffdc9c;font:600 14px system-ui;padding:12px 15px;min-width:108px;min-height:46px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;box-shadow:0 6px 30px #0008;touch-action:manipulation;-webkit-tap-highlight-color:transparent}button[aria-pressed=true]{background:#ffcf78;color:#201409;border-color:#ffcf78}button:focus-visible{outline:3px solid white;outline-offset:4px}svg{width:18px;height:18px}#status{font-size:10px;color:#a09b93;letter-spacing:.1em;text-transform:uppercase;margin:0;min-height:15px;text-align:center}main.immersive header,main.immersive footer{opacity:0;pointer-events:none}main.immersive footer:focus-within{opacity:1;pointer-events:auto}#hint{position:absolute;bottom:calc(28px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#9b9285;pointer-events:none;opacity:0;white-space:nowrap;transition:opacity .45s}main.lighting #hint{opacity:.75}noscript{position:absolute;inset:0;display:grid;place-items:center;background:#08090d;padding:25px;text-align:center}@media(prefers-reduced-motion:reduce){header,footer,#hint{transition:none}}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#08090d;color:white;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}body{height:100dvh;position:relative}main{height:100%;width:100%;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);transform-origin:center;isolation:isolate;touch-action:manipulation}canvas{display:block;position:absolute;inset:0;width:100%;height:100%}header{position:absolute;top:calc(24px + env(safe-area-inset-top));left:20px;right:20px;text-align:center;pointer-events:none;transition:opacity .45s}h1{font-size:12px;font-weight:600;letter-spacing:.32em;text-transform:uppercase;margin:0;color:#b4a995}.version{position:absolute;right:0;top:1px;font-size:9px;letter-spacing:.07em;color:#81796e}footer{position:absolute;bottom:calc(30px + env(safe-area-inset-bottom));right:clamp(12px,4vw,34px);display:flex;align-items:center;flex-direction:column;gap:9px;transition:opacity .45s}button{appearance:none;border:1px solid #645136;border-radius:999px;background:#211c15;color:#ffdc9c;font:600 14px system-ui;padding:12px 15px;min-width:108px;min-height:46px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;box-shadow:0 6px 30px #0008;touch-action:manipulation;-webkit-tap-highlight-color:transparent}button[aria-pressed=true]{background:#ffcf78;color:#201409;border-color:#ffcf78}button:focus-visible{outline:3px solid white;outline-offset:4px}svg{width:18px;height:18px}#status{font-size:10px;color:#a09b93;letter-spacing:.1em;text-transform:uppercase;margin:0;min-height:15px;text-align:center}main.immersive header,main.immersive footer{opacity:0;pointer-events:none}main.immersive footer:focus-within{opacity:1;pointer-events:auto}#hint{position:absolute;bottom:calc(28px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#9b9285;pointer-events:none;opacity:0;white-space:nowrap;transition:opacity .45s}main.lighting #hint{opacity:.75}#diagnostics{position:absolute;top:calc(52px + env(safe-area-inset-top));left:12px;max-width:calc(100% - 24px);padding:9px 11px;background:#101218dc;border:1px solid #48423b;border-radius:7px;color:#dad5c9;white-space:pre-wrap;overflow-wrap:anywhere;font:10px/1.55 ui-monospace,monospace;z-index:5;pointer-events:none;margin:0}noscript{position:absolute;inset:0;display:grid;place-items:center;background:#08090d;padding:25px;text-align:center}@media(prefers-reduced-motion:reduce){header,footer,#hint{transition:none}}
 </style>
 </head>
-<body><main id="scene"><canvas id="spark" aria-hidden="true"></canvas><header><h1>Sparkler</h1><span class="version">v1.3.0</span></header><footer><button id="toggle" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M12 3v9M7.2 5.6a8 8 0 1 0 9.6 0"/></svg><span id="label">Light it</span></button><p id="status" aria-live="polite">Off</p></footer><span id="hint">Tap anywhere to turn off</span><noscript>Open this file in a browser with JavaScript enabled.</noscript></main>
+<body><main id="scene"><canvas id="spark" aria-hidden="true"></canvas><header><h1>Sparkler</h1><span class="version">v1.4.0</span></header><footer><button id="toggle" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M12 3v9M7.2 5.6a8 8 0 1 0 9.6 0"/></svg><span id="label">Light it</span></button><p id="status" aria-live="polite">Off</p></footer><span id="hint">Tap anywhere to turn off</span><pre id="diagnostics" hidden aria-hidden="true"></pre><noscript>Open this file in a browser with JavaScript enabled.</noscript></main>
 <script>
 /*
 Gaussian sampler adapted from d3-random src/normal.js (ISC).
@@ -36,21 +36,105 @@ const gaussian=normal();
 // A fixed-size mobile-friendly particle budget. No dependencies, data collection or camera.
 const MAX_SPARKS=reduced?150:480,MAX_SMOKE=reduced?8:30,BURN_SECONDS=45;
 let on=false,w=0,h=0,s=1,ox=0,oy=0,topY=0,coatEnd=0,raf=0,previous=0,heat=0,age=0,burn=0,litTime=0,carry=0,burstIn=0,smokeIn=0,flash=0;
-let gx=0,gy=1,inertiaX=0,inertiaY=0,targetGX=0,targetGY=1,targetAX=0,targetAY=0,lastOrientation=-Infinity,lastMotion=-Infinity,permissionAsked=false,ownsFullscreen=false,fullscreenPending=false;
+let gx=0,gy=1,inertiaX=0,inertiaY=0,ownsFullscreen=false,fullscreenPending=false;
+const diag=document.getElementById('diagnostics'),debug=/(?:^|[?&])debug=1(?:&|$)/.test(window.location.search);diag.hidden=!debug;
+const handheld=matchMedia('(pointer: coarse)').matches||/Android|iPhone|iPad|Mobile/i.test(window.navigator.userAgent)||window.navigator.maxTouchPoints>0;
+const sensor={tilt:null,raw:null,linear:null,derived:null,tilts:0,motions:0,raws:0,linears:0,last:-Infinity,sign:1,votes:0,source:'fallback',permission:'not requested',asked:false};
+let appAngle=0,visualAngle=0,primaryAngle=null,lockState='not requested',lockPending=false,lockOwned=false,lastLock=-Infinity,lockError='',lastDebug=-Infinity,pageActive=true;
+const rad=Math.PI/180,norm=a=>((Math.round(a/90)*90%360)+360)%360;
 const sparks=[],smoke=[],palette=['255,250,228','255,230,163','255,187,82','255,128,42','255,255,247'];
-function screenVector(x,y){const a=((window.screen&&window.screen.orientation&&Number.isFinite(window.screen.orientation.angle))?window.screen.orientation.angle:Number(window.orientation)||0)*Math.PI/180;return [x*Math.cos(a)-y*Math.sin(a),x*Math.sin(a)+y*Math.cos(a)];}
-function orientation(e){if(!on||reduced||!Number.isFinite(e.beta)||!Number.isFinite(e.gamma))return;const b=e.beta*Math.PI/180,g=e.gamma*Math.PI/180;[targetGX,targetGY]=screenVector(Math.cos(b)*Math.sin(g),Math.sin(b));lastOrientation=performance.now();}
-function motion(e){if(!on||reduced)return;const a=e.acceleration;if(!a||!Number.isFinite(a.x)||!Number.isFinite(a.y))return;const v=screenVector(a.x,-a.y);targetAX=clamp(-v[0]/9.81,-2.5,2.5);targetAY=clamp(-v[1]/9.81,-2.5,2.5);lastMotion=performance.now();}
+// Native device coordinates stay fixed when Android rotates the viewport.
+// Convert device right/down coordinates by the inverse screen angle.
+function screenVector(x,y,angle=appAngle){const a=angle*rad;return [x*Math.cos(a)+y*Math.sin(a),-x*Math.sin(a)+y*Math.cos(a)];}
+function screenInfo(){const o=window.screen&&window.screen.orientation;const a=o&&Number.isFinite(o.angle)?o.angle:typeof window.orientation==='number'?window.orientation:null;return {angle:a===null?null:norm(a),type:o&&o.type||''};}
+function layoutScene(){
+ const {angle,type}=screenInfo(),vw=Math.max(1,document.body.clientWidth||window.innerWidth),vh=Math.max(1,document.body.clientHeight||window.innerHeight);
+ // A foldable's near-square screen must not be classified by viewport aspect.
+ if(angle!==null&&type==='portrait-primary')primaryAngle=angle;
+ else if(angle!==null&&type==='portrait-secondary')primaryAngle=norm(angle+180);
+ else if(angle!==null&&type.startsWith('landscape')){
+  if(angle%180===90)primaryAngle=0;
+  else if(primaryAngle!==90&&primaryAngle!==270)primaryAngle=90;
+ }
+ if(primaryAngle===null)primaryAngle=0;
+ visualAngle=handheld&&angle!==null?norm(primaryAngle-angle):0;
+ if(visualAngle===270)visualAngle=-90;
+ appAngle=norm((angle===null?0:angle)+visualAngle);
+ const swap=Math.abs(visualAngle)===90;
+ scene.style.width=(swap?vh:vw)+'px';scene.style.height=(swap?vw:vh)+'px';
+ // CSS compensation keeps the stick fixed relative to the handset even
+ // when a browser refuses the native orientation lock.
+ scene.style.transform='translate(-50%,-50%) rotate('+visualAngle+'deg)';
+}
+function orientation(e){
+ if(!on||document.hidden||reduced||!Number.isFinite(e.beta)||!Number.isFinite(e.gamma))return;
+ const b=e.beta*rad,g=e.gamma*rad;
+ sensor.tilt={x:Math.cos(b)*Math.sin(g),y:Math.sin(b),z:Math.cos(b)*Math.cos(g),t:performance.now()};
+ sensor.tilts++;sensor.last=sensor.tilt.t;
+}
+function validXY(v){return !!v&&Number.isFinite(v.x)&&Number.isFinite(v.y);}
+function motion(e){
+ if(!on||document.hidden||reduced)return;
+ const now=performance.now(),a=e.acceleration,r=e.accelerationIncludingGravity;
+ if(!validXY(a)&&!validXY(r))return;
+ sensor.motions++;sensor.last=now;
+ if(validXY(a)){sensor.linear={x:a.x,y:a.y,t:now};sensor.linears++;}
+ if(validXY(r)){
+  const z=Number.isFinite(r.z)?r.z:0,old=sensor.raw,dt=old?clamp((now-old.t)/1000,.005,.2):.03,k=1-Math.exp(-dt*4.5);
+  const v=old?{x:old.x+(r.x-old.x)*k,y:old.y+(r.y-old.y)*k,z:old.z+(z-old.z)*k,t:now}:{x:r.x,y:r.y,z,t:now};
+  const mag=Math.hypot(v.x,v.y,v.z),o=sensor.tilt;
+  if(o&&mag>6&&mag<13&&(!validXY(a)||Math.hypot(a.x,a.y)<2.5)&&Number.isFinite(r.z)){
+   const dot=(-v.x*o.x+v.y*o.y+v.z*o.z)/mag;
+   if(Math.abs(dot)>.65){sensor.votes=clamp(sensor.votes+Math.sign(dot),-10,10);if(Math.abs(sensor.votes)>=3)sensor.sign=Math.sign(sensor.votes);}
+  }
+  sensor.raw=v;sensor.raws++;
+  // Use high-pass acceleration if the separate linear reading is unavailable.
+  sensor.derived={x:r.x-v.x,y:r.y-v.y,t:now};
+ }
+}
 window.addEventListener('deviceorientation',orientation,{passive:true});
 window.addEventListener('devicemotion',motion,{passive:true});
 function enableMotion(){
- if(permissionAsked||reduced)return;permissionAsked=true;
- // Both requests are initiated synchronously by Light it, never during animation.
- for(const API of [window.DeviceOrientationEvent,window.DeviceMotionEvent]){
-  if(API&&typeof API.requestPermission==='function'){try{Promise.resolve(API.requestPermission()).catch(()=>{});}catch(_){}}
- }
+ if(reduced){sensor.permission='reduced motion';return;}
+ if(sensor.asked)return;sensor.asked=true;
+ const apis=[...new Set([window.DeviceOrientationEvent,window.DeviceMotionEvent].filter(a=>a&&typeof a.requestPermission==='function'))];
+ if(!apis.length){sensor.permission='browser default';return;}
+ sensor.permission='requested';
+ Promise.allSettled(apis.map(a=>{try{return Promise.resolve(a.requestPermission());}catch(_){return Promise.resolve('error');}})).then(r=>{sensor.permission=r.some(x=>x.status==='fulfilled'&&x.value==='granted')?'granted':r.some(x=>x.status==='fulfilled'&&x.value==='denied')?'denied':'unavailable';});
 }
-function updateMotion(dt,now){const k=1-Math.exp(-dt*7),fresh=now-lastOrientation<1500,shake=now-lastMotion<500;gx+=((fresh?targetGX:0)-gx)*k;gy+=((fresh?targetGY:1)-gy)*k;inertiaX+=((shake?targetAX:0)-inertiaX)*k;inertiaY+=((shake?targetAY:0)-inertiaY)*k;}
+function resetMotion(){
+ sensor.tilt=sensor.raw=sensor.linear=sensor.derived=null;sensor.tilts=sensor.motions=sensor.raws=sensor.linears=0;sensor.last=-Infinity;sensor.sign=1;sensor.votes=0;sensor.source='fallback';gx=0;gy=1;inertiaX=inertiaY=0;
+}
+function updateMotion(dt,now){
+ const t=sensor.tilt,r=sensor.raw;
+ const rawValid=r&&Math.hypot(r.x,r.y,r.z)>2;
+ let g=[0,1],a=[0,0];
+ // Change-only tilt events may legitimately go quiet while held still.
+ // Keep the last reading; prefer fresh raw gravity if orientation stops.
+ if(!reduced&&t&&(!rawValid||now-r.t>1000||now-t.t<1500)){g=screenVector(t.x,t.y);sensor.source='orientation';}
+ else if(!reduced&&rawValid){g=screenVector(-r.x/9.81*sensor.sign,r.y/9.81*sensor.sign);sensor.source='accelerometer';}
+ else sensor.source=reduced?'reduced motion':sensor.linear?'linear only':'fallback';
+ if(!reduced){
+  const v=sensor.linear&&now-sensor.linear.t<450?sensor.linear:sensor.derived&&now-sensor.derived.t<450?sensor.derived:null;
+  if(v)a=screenVector(-v.x/9.81*sensor.sign,v.y/9.81*sensor.sign);
+ }
+ const k=1-Math.exp(-dt*10),m=1-Math.exp(-dt*16);
+ gx+=(clamp(g[0],-1.25,1.25)-gx)*k;gy+=(clamp(g[1],-1.25,1.25)-gy)*k;
+ inertiaX+=(clamp(a[0],-3,3)-inertiaX)*m;inertiaY+=(clamp(a[1],-3,3)-inertiaY)*m;
+}
+function updateDebug(now,force=false){
+ if(!force&&now-lastDebug<200)return;lastDebug=now;
+ if(on)status.textContent=reduced?'Reduced motion: on':sensor.tilts||sensor.motions?'Motion: live':sensor.permission==='denied'?'Motion: denied':litTime>3?'Motion: unavailable':'Motion: waiting';
+ if(!debug)return;
+ const i=screenInfo(),f=n=>Number.isFinite(n)?n.toFixed(2):'--';
+ diag.textContent=['Sparkler v1.4.0','Motion: '+sensor.source+' | '+sensor.permission,
+ 'Events: tilt '+sensor.tilts+' / motion '+sensor.motions+' / raw '+sensor.raws+' / linear '+sensor.linears,
+ 'Last sensor: '+(Number.isFinite(sensor.last)?Math.round(now-sensor.last)+'ms ago':'none'),
+ 'Gravity: '+f(gx)+', '+f(gy)+' | movement: '+f(inertiaX)+', '+f(inertiaY),
+ 'Portrait: '+lockState+(visualAngle?' / visual '+visualAngle+'deg':''),
+ 'Screen: '+(i.type||'unknown')+' '+(i.angle===null?'?':i.angle+'deg')+' | app '+appAngle+'deg',
+ 'Canvas: '+w+' x '+h+' | fullscreen: '+(document.fullscreenElement?'yes':'no'),lockError?'Lock note: '+lockError:''].filter(Boolean).join('\n');
+}
 // A quiet noise bed plus short, newly scheduled noise impulses tied to actual visual bursts.
 let audio=null,hissBuffer=null,popBuffers=[],voice=null;
 function startSound(){
@@ -87,22 +171,58 @@ function stopSound(immediate=false){
  const cleanup=()=>{for(const p of v.pops){try{p.source.stop();}catch(_){}for(const n of [p.source,p.filter,p.gain])try{n.disconnect();}catch(_){}}v.pops.clear();for(const n of [v.hiss,v.hp,v.lp,v.hissGain,v.master,v.compressor])try{n.disconnect();}catch(_){}};
  try{v.master.gain.cancelScheduledValues(t);v.master.gain.setValueAtTime(v.master.gain.value,t);v.master.gain.linearRampToValueAtTime(0,t+(immediate?0:.05));v.hiss.onended=cleanup;v.hiss.stop(t+(immediate?0:.065));if(immediate)cleanup();else setTimeout(cleanup,300);}catch(_){cleanup();}
 }
-function enterFullscreen(){
- if(document.fullscreenElement||fullscreenPending||!document.documentElement.requestFullscreen||document.fullscreenEnabled===false)return;
- fullscreenPending=true;
- try{Promise.resolve(document.documentElement.requestFullscreen({navigationUI:'hide'})).then(()=>{fullscreenPending=false;ownsFullscreen=!!document.fullscreenElement;if(!on)leaveFullscreen();}).catch(()=>{fullscreenPending=false;});}catch(_){fullscreenPending=false;}
+function releasePortrait(){
+ if(lockOwned){lockOwned=false;try{const o=window.screen&&window.screen.orientation;if(o&&typeof o.unlock==='function')o.unlock();}catch(_){}}
+ lockState='not requested';
 }
-function leaveFullscreen(){if(ownsFullscreen&&document.fullscreenElement&&document.exitFullscreen){ownsFullscreen=false;try{Promise.resolve(document.exitFullscreen()).catch(()=>{});}catch(_){}}else ownsFullscreen=false;}
-document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)ownsFullscreen=false;});
+function lockPortrait(force=false){
+ if(!on||!pageActive||document.hidden||!handheld||lockPending||(!force&&lockOwned))return;
+ const o=window.screen&&window.screen.orientation;
+ if(!o||typeof o.lock!=='function'){lockState='visual fallback';return;}
+ if(performance.now()-lastLock<250)return;
+ const requiredFullscreen=!!document.fullscreenElement;
+ lastLock=performance.now();lockPending=true;lockState='requesting';lockError='';
+ let p;try{p=o.lock('portrait-primary');}catch(e){p=Promise.reject(e);}
+ Promise.resolve(p).then(()=>{
+  lockOwned=true;lockState='native locked';
+  if(!on||!pageActive||document.hidden||(requiredFullscreen&&!document.fullscreenElement)){releasePortrait();if(on)lockState='visual fallback';}
+  resize();
+ }).catch(e=>{lockState=on?'visual fallback':'not requested';lockError=String(e&&e.name||'unavailable');resize();}).finally(()=>{lockPending=false;updateDebug(performance.now(),true);});
+}
+function enterFullscreen(){
+ if(document.fullscreenElement){lockPortrait();return;}
+ if(fullscreenPending)return;
+ if(!document.documentElement.requestFullscreen||document.fullscreenEnabled===false){lockPortrait();return;}
+ fullscreenPending=true;
+ try{Promise.resolve(document.documentElement.requestFullscreen({navigationUI:'hide'})).then(()=>{fullscreenPending=false;ownsFullscreen=!!document.fullscreenElement;if(!on||!pageActive)leaveFullscreen();else lockPortrait();}).catch(()=>{fullscreenPending=false;if(on)lockPortrait();});}catch(_){fullscreenPending=false;lockPortrait();}
+}
+function leaveFullscreen(){releasePortrait();if(ownsFullscreen&&document.fullscreenElement&&document.exitFullscreen){ownsFullscreen=false;try{Promise.resolve(document.exitFullscreen()).catch(()=>{});}catch(_){}}else ownsFullscreen=false;}
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement){ownsFullscreen=false;releasePortrait();if(on)lockState='visual fallback';}else if(on)lockPortrait();resize();});
+function orientationChanged(){resize();if(on&&document.fullscreenElement&&screenInfo().type.startsWith('landscape'))lockPortrait(true);}
+const screenOrientation=window.screen&&window.screen.orientation;
+if(screenOrientation&&typeof screenOrientation.addEventListener==='function')screenOrientation.addEventListener('change',orientationChanged);
+window.addEventListener('orientationchange',orientationChanged);
 function pose(){const sway=reduced?0:heat;ox=w*.5+Math.sin(age*1.43)*1.7*s*sway;topY=h*.27;coatEnd=h*.70;oy=topY+(coatEnd-topY)*burn;}
-function resize(){const b=canvas.getBoundingClientRect();w=Math.max(1,b.width);h=Math.max(1,b.height);const dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);s=Math.min(w/315,h/560,2.2);pose();sparks.length=0;smoke.length=0;paint();}
+function resize(){
+ layoutScene();
+ // client dimensions do not include the CSS rotation transform.
+ const nw=Math.max(1,canvas.clientWidth||scene.clientWidth||1),nh=Math.max(1,canvas.clientHeight||scene.clientHeight||1);
+ const dpr=Math.min(devicePixelRatio||1,2),pw=Math.round(nw*dpr),ph=Math.round(nh*dpr);
+ if(nw===w&&nh===h&&canvas.width===pw&&canvas.height===ph){updateDebug(performance.now(),true);return;}
+ const oldX=ox,oldY=oy,oldS=s;
+ w=nw;h=nh;canvas.width=pw;canvas.height=ph;ctx.setTransform(dpr,0,0,dpr,0,0);s=Math.min(w/315,h/560,2.2);pose();
+ const ratio=s/oldS;
+ for(const p of sparks){p.x=ox+(p.x-oldX)*ratio;p.y=oy+(p.y-oldY)*ratio;p.vx*=ratio;p.vy*=ratio;p.width*=ratio;for(const t of p.trail){t[0]=ox+(t[0]-oldX)*ratio;t[1]=oy+(t[1]-oldY)*ratio;}}
+ for(const p of smoke){p.x=ox+(p.x-oldX)*ratio;p.y=oy+(p.y-oldY)*ratio;p.vx*=ratio;p.vy*=ratio;p.r*=ratio;}
+ paint();updateDebug(performance.now(),true);
+}
 function particle(x,y,secondary=false,vx=0,vy=0,power=1){
  if(sparks.length>=MAX_SPARKS)return;
  const a=range(0,TAU),speed=secondary?range(28,120):clamp((245+gaussian()*112)*(.8+power*.38),55,520);
  let life=secondary?range(.13,.38):range(.24,.92);if(!secondary&&random()<.06)life=range(.9,1.3);
  sparks.push({x,y,vx:Math.cos(a)*speed*s+vx,vy:Math.sin(a)*speed*s+vy-16*s,life,max:life,width:range(.55,1.8)*s,color:palette[Math.floor(random()*palette.length)],hot:random()<.21,fork:!secondary&&random()<.20,trail:[]});
 }
-function burst(power){const n=Math.round((reduced?4:8)+(reduced?5:14)*power);for(let i=0;i<n;i++)particle(ox+range(-2,2)*s,oy+range(-2,2)*s,false,inertiaX*20*s,inertiaY*20*s,power);flash=Math.max(flash,power*.55);crackle(power);}
+function burst(power){const n=Math.round((reduced?4:8)+(reduced?5:14)*power);for(let i=0;i<n;i++)particle(ox+range(-2,2)*s,oy+range(-2,2)*s,false,inertiaX*55*s,inertiaY*55*s,power);flash=Math.max(flash,power*.55);crackle(power);}
 function puff(){if(smoke.length>=MAX_SMOKE)return;const life=range(1.15,2.5);smoke.push({x:ox+range(-3,3)*s,y:oy,vx:range(-9,9)*s,vy:-range(15,38)*s,life,max:life,r:range(5,10)*s});}
 function glow(x,y,r,color,alpha){if(r<=0||alpha<=0)return;const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'rgba('+color+','+alpha+')');g.addColorStop(.24,'rgba('+color+','+(alpha*.35)+')');g.addColorStop(1,'rgba('+color+',0)');ctx.fillStyle=g;ctx.fillRect(x-r,y-r,r*2,r*2);}
 function drawStick(){
@@ -139,30 +259,32 @@ function frame(now){raf=0;const elapsed=previous?Math.max(0,(now-previous)/1000)
   if(litTime>=1.6){scene.classList.remove('lighting');scene.classList.add('immersive');}
   if(burn>=1)setOn(false,true);
  }
- pose();
- if(on){const shake=Math.min(1.5,Math.hypot(inertiaX,inertiaY));carry+=dt*(reduced?48:155)*(1+shake*.18);while(carry>=1){particle(ox+range(-2,2)*s,oy+range(-2,2)*s,false,inertiaX*15*s,inertiaY*15*s);carry--;}
+ pose();updateDebug(now);
+ if(on){const shake=Math.min(2,Math.hypot(inertiaX,inertiaY));carry+=dt*(reduced?48:155)*(1+shake*.30);while(carry>=1){particle(ox+range(-2,2)*s,oy+range(-2,2)*s,false,inertiaX*45*s,inertiaY*45*s);carry--;}
   burstIn-=dt;if(burstIn<=0){burst(range(.2,1));burstIn=range(reduced?.17:.045,reduced?.35:.17);}
   smokeIn-=dt;if(smokeIn<=0){puff();smokeIn=range(reduced?.45:.085,reduced?.65:.19);}
  }
  for(let i=sparks.length-1;i>=0;i--){const p=sparks[i];p.life-=dt;if(p.life<=0){sparks.splice(i,1);continue;}p.trail.push([p.x,p.y]);if(p.trail.length>7)p.trail.shift();
-  const drag=Math.exp(-1.2*dt);p.vx=p.vx*drag+(gx*190+inertiaX*175)*s*dt;p.vy=p.vy*drag+(gy*190+inertiaY*175)*s*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;
+  const drag=Math.exp(-1.2*dt);p.vx=p.vx*drag+(gx*330+inertiaX*410)*s*dt;p.vy=p.vy*drag+(gy*330+inertiaY*410)*s*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;
   if(p.fork&&p.life<p.max*.58){p.fork=false;for(let j=0;j<(reduced?1:3);j++)particle(p.x,p.y,true,p.vx*.4,p.vy*.4,.6);}
  }
  for(let i=smoke.length-1;i>=0;i--){const p=smoke[i];p.life-=dt;if(p.life<=0){smoke.splice(i,1);continue;}p.x+=(p.vx-gx*22*s+inertiaX*18*s)*dt;p.y+=(p.vy+(1-gy)*19*s)*dt;p.r+=14*s*dt;}
  paint();if(on||sparks.length||smoke.length||heat>.008){if(!raf)raf=requestAnimationFrame(frame);}else{heat=0;previous=0;pose();paint();}
 }
 function setOn(value,spent=false){
- if(on===value)return;on=value;button.setAttribute('aria-pressed',String(on));label.textContent=on?'Turn off':'Light it';status.textContent=on?'On':spent?'Burned out':'Off';
- if(on){burn=0;litTime=0;carry=0;burstIn=.04;smokeIn=.04;heat=Math.max(.32,heat);flash=0;sparks.length=0;smoke.length=0;gx=0;gy=1;inertiaX=inertiaY=targetAX=targetAY=0;lastOrientation=lastMotion=-Infinity;scene.classList.remove('immersive');scene.classList.add('lighting');pose();startSound();enableMotion();enterFullscreen();burst(.75);}
- else{scene.classList.remove('lighting','immersive');stopSound();leaveFullscreen();}
+ if(on===value)return;on=value;button.setAttribute('aria-pressed',String(on));label.textContent=on?'Turn off':'Light it';status.textContent=on?'Motion: waiting':spent?'Burned out':'Off';
+ if(on){burn=0;litTime=0;carry=0;burstIn=.04;smokeIn=.04;heat=Math.max(.32,heat);flash=0;sparks.length=0;smoke.length=0;resetMotion();lastLock=-Infinity;lastDebug=-Infinity;scene.classList.remove('immersive');scene.classList.add('lighting');pose();startSound();enableMotion();enterFullscreen();burst(.75);}
+ else{scene.classList.remove('lighting','immersive');stopSound();leaveFullscreen();resize();}
  if(!raf&&!document.hidden){previous=0;raf=requestAnimationFrame(frame);}
 }
 button.addEventListener('click',e=>{e.stopPropagation();if(e.detail!==0)button.blur();setOn(!on);});
 scene.addEventListener('click',()=>{if(on)setOn(false);});
 document.addEventListener('keydown',e=>{if(on&&e.key==='Escape')setOn(false);});
 window.addEventListener('resize',resize);
-document.addEventListener('visibilitychange',()=>{if(document.hidden){stopSound(true);if(raf)cancelAnimationFrame(raf);raf=0;previous=0;}else{if(on)startSound();if((on||sparks.length||smoke.length||heat>.008)&&!raf){previous=0;raf=requestAnimationFrame(frame);}}});
-window.addEventListener('pagehide',()=>{stopSound(true);if(raf)cancelAnimationFrame(raf);raf=0;previous=0;});
+if(window.ResizeObserver){const observer=new window.ResizeObserver(resize);observer.observe(document.body);}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){stopSound(true);if(raf)cancelAnimationFrame(raf);raf=0;previous=0;}else{resize();if(on){sensor.linear=sensor.derived=null;startSound();if(document.fullscreenElement)lockPortrait();}if((on||sparks.length||smoke.length||heat>.008)&&!raf){previous=0;raf=requestAnimationFrame(frame);}}});
+window.addEventListener('pagehide',()=>{pageActive=false;stopSound(true);releasePortrait();if(raf)cancelAnimationFrame(raf);raf=0;previous=0;});
+window.addEventListener('pageshow',()=>{pageActive=true;resize();if(on&&!document.hidden){startSound();if(document.fullscreenElement)lockPortrait();if(!raf)raf=requestAnimationFrame(frame);}});
 resize();
 })();
 </script></body></html>
